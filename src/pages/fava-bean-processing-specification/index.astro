@@ -1,0 +1,51 @@
+---
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+
+const page = {
+  title: "Fava Bean Processing Specification | Dinweys",
+  description:
+    "Fava bean size grade, colour, moisture, split quality and soaking behaviour: a practical specification guide for bulk processors and food manufacturers.",
+  canonical: "/fava-bean-processing-specification/",
+  author: "Dinweys Product Team",
+  date: "2026-12-05",
+};
+const hreflang =
+  '<link rel="alternate" hreflang="en" href="https://dinweys.com/fava-bean-processing-specification/" /> <link rel="alternate" hreflang="x-default" href="https://dinweys.com/fava-bean-processing-specification/" />';
+const bodyHtml = `
+<p><strong>Short answer:</strong> fava beans are bought on size grade, colour, defect level and processing behaviour. The same variety can perform differently after storage, so the specification should include a process trial, not only a moisture number.</p>
+
+<h2>Size and grade</h2>
+<p>Fava bean size affects splitting, soaking and the appearance of the finished product. A narrow grade gives a more uniform cook; a wide grade may be acceptable for flour or a blended ingredient but not for premium retail. Ask for the screen size or millimetre range and the percentage outside the main grade.</p>
+
+<h2>Processing behaviour</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Attribute</th><th>Why it matters</th><th>Test</th></tr></thead><tbody>
+<tr><td>Moisture</td><td>Storage and water uptake</td><td>Lot certificate plus a soak trial</td></tr>
+<tr><td>Colour</td><td>Finished appearance</td><td>Agreed visual comparator</td></tr>
+<tr><td>Defects</td><td>Yield and labour</td><td>Broken, discoloured, insect damage</td></tr>
+<tr><td>Split quality</td><td>Snack and ingredient processing</td><td>Split yield and broken fraction</td></tr>
+<tr><td>Foreign matter</td><td>Food safety and cleaning</td><td>Stones, plant matter, dust</td></tr>
+</tbody></table></div>
+
+<h2>Soak and cook trial</h2>
+<p>A laboratory moisture result does not predict how a lot will hydrate. Run a small soak and cook trial under the intended conditions: water temperature, time, bean-to-water ratio and subsequent process. Record the yield, texture and defects. If the buyer uses a split line, test the split yield separately.</p>
+
+<h2>Cleaning and storage</h2>
+<p>Ask how the lot was cleaned and whether it is new-crop or carry-over. Store in a cool, dry place protected from pests; the exact shelf life depends on moisture, packing and conditions. Retain an approved sample with the purchase order so the next delivery can be compared against the same reference.</p>
+
+<h2>Product and pillar</h2>
+<p>See the <a href="/dinweys-bulk-broad-bean-new-production/">bulk fava bean product page</a> and the <a href="/beans-pulses/">Beans &amp; Pulses pillar</a>. For background, read <a href="/fava-beans-nutrition-facts-a-suppliers-insight-into-protein-fiber-and-functional-value/">fava bean nutrition</a> and <a href="/where-to-buy-fava-beans-a-guide-to-sourcing-from-hebei-china/">the Hebei sourcing guide</a>.</p>
+
+<h2>FAQ</h2>
+<h3>Is bigger fava bean better?</h3>
+<p>Not automatically. The right grade depends on splitting, soaking, retail appearance and the target market. Uniformity and process yield usually matter more than size alone.</p>
+<h3>What is the main quality risk?</h3>
+<p>Inconsistent hydration and hidden defects. Test a production-lot sample in your actual process, not a hand-selected show sample.</p>
+<h3>Can fava beans be supplied split?</h3>
+<p>Availability depends on the product and the season. Ask for the split specification and a sample before assuming it is available.</p>
+
+<h2>Related guides</h2>
+<p>Continue with <a href="/broad-beans-vs-kidney-beans-what-are-the-differences/">broad beans versus kidney beans</a> and the <a href="/red-kidney-bean-size-grades/">red kidney bean size guide</a>.</p>
+`;
+---
+
+<ArticleLayout title={page.title} description={page.description} canonical={page.canonical} author={page.author} date={page.date} hreflang={hreflang} bodyHtml={bodyHtml} />

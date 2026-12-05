@@ -1,0 +1,56 @@
+---
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+
+const page = {
+  title: "Buckwheat: Raw vs Roasted vs Flour | Dinweys",
+  description:
+    "Raw buckwheat groats, roasted groats and buckwheat flour behave differently. Compare colour, flavour, hydration, applications and specification checks.",
+  canonical: "/buckwheat-raw-vs-roasted-vs-flour/",
+  author: "Dinweys Product Team",
+  date: "2026-12-05",
+};
+const hreflang =
+  '<link rel="alternate" hreflang="en" href="https://dinweys.com/buckwheat-raw-vs-roasted-vs-flour/" /> <link rel="alternate" hreflang="x-default" href="https://dinweys.com/buckwheat-raw-vs-roasted-vs-flour/" />';
+const bodyHtml = `
+<p><strong>Short answer:</strong> raw groats, roasted groats and flour are different product forms. Roasting changes flavour, colour and water uptake; milling changes particle size and mixing behaviour. Do not substitute one for another without testing the formula.</p>
+
+<h2>Product forms</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Form</th><th>Character</th><th>Typical use</th></tr></thead><tbody>
+<tr><td>Raw groats</td><td>Light colour, mild flavour, firm texture</td><td>Retail packs, salads, blends</td></tr>
+<tr><td>Roasted groats</td><td>Darker colour, toasted flavour, different hydration</td><td>Kasha-style products, ready meals</td></tr>
+<tr><td>Flour</td><td>Fine particle, high water absorption</td><td>Noodles, bakery and pancake blends</td></tr>
+</tbody></table></div>
+
+<h2>Why roasting matters</h2>
+<p>Roasting is a process step, not a label variation. It changes the aroma, colour and the way the groat hydrates. A recipe developed with raw groats may need a different water ratio and cooking time when roasted groats are used. The buyer should specify the form and the roast level, not just “buckwheat”.</p>
+
+<h2>Flour is not ground groats by default</h2>
+<p>Buckwheat flour can be milled from raw or roasted groats, and the particle size may vary. These differences change water absorption, flavour and the finished colour. Ask for the mesh or particle size and whether the flour is single-milled or blended.</p>
+<p>For the grain-versus-seed question, read <a href="/is-buckwheat-a-grain-or-a-seed-you-must-guess-wrong/">is buckwheat a grain or a seed</a>. For the chametz question, read <a href="/is-buckwheat-chametz/">buckwheat and chametz</a>; those are labelling and religious questions, not variety names.</p>
+
+<h2>Specification checklist</h2>
+<ul>
+<li><b>Form:</b> raw groat, roasted groat or flour; roast level.</li>
+<li><b>Purity:</b> foreign matter, broken kernels and other grains.</li>
+<li><b>Moisture:</b> maximum and test method.</li>
+<li><b>Particle size:</b> mesh or screen for flour.</li>
+<li><b>Packing:</b> bag size, liner and shelf-life statement.</li>
+</ul>
+
+<h2>Product and pillar</h2>
+<p>See <a href="/china-buckwheat-manufacturer-supply-in-bulk/">bulk buckwheat</a> and the <a href="/grains-millets/">Grains &amp; Millets pillar</a>. For quinoa, compare the <a href="/quinoa-types-saponin-treatment/">quinoa types and saponin guide</a>.</p>
+
+<h2>FAQ</h2>
+<h3>Is roasted buckwheat gluten-free?</h3>
+<p>Buckwheat is naturally gluten-free, but the finished product depends on cleaning, milling and cross-contact. Ask for the product-specific statement.</p>
+<h3>Can I use buckwheat flour in bread?</h3>
+<p>It can be used in blends, but it does not behave like wheat flour. Test hydration, structure and volume in the actual formula.</p>
+<h3>What is the difference between buckwheat and wheat?</h3>
+<p>They are different plants with different proteins and processing behaviour. Buckwheat is not a wheat variety.</p>
+
+<h2>Related guides</h2>
+<p>Continue with <a href="/grains-millets/">the grains buying guide</a> and <a href="/quinoa-types-saponin-treatment/">quinoa types</a>.</p>
+`;
+---
+
+<ArticleLayout title={page.title} description={page.description} canonical={page.canonical} author={page.author} date={page.date} hreflang={hreflang} bodyHtml={bodyHtml} />

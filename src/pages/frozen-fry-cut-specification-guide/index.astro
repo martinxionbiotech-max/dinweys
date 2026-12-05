@@ -1,0 +1,50 @@
+---
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+
+const page = {
+  title: "Frozen Fry Cut Specification Guide | Dinweys",
+  description:
+    "How to specify frozen French fries by cut, solids, oil pick-up, cooking method and packing — and why the same cut can perform differently.",
+  canonical: "/frozen-fry-cut-specification-guide/",
+  author: "Dinweys Product Team",
+  date: "2026-12-05",
+};
+const hreflang =
+  '<link rel="alternate" hreflang="en" href="https://dinweys.com/frozen-fry-cut-specification-guide/" /> <link rel="alternate" hreflang="x-default" href="https://dinweys.com/frozen-fry-cut-specification-guide/" />';
+const bodyHtml = `
+<p><strong>Short answer:</strong> a frozen fry specification is more than a cut name. Cut dimensions, potato solids, blanching, oil pick-up, freezing method and packing all change the finished result. Buyers should specify the cooking method before choosing the cut.</p>
+
+<h2>Start with the cooking method</h2>
+<p>A fryer, a convection oven and an air fryer do not move heat in the same way. A cut that crisps well in oil may remain pale or limp in an oven; a coated fry may perform differently from an uncoated one. The specification should state the intended cooking method, time and target texture, not only “1/4 inch” or “crinkle cut”.</p>
+
+<h2>Cut and dimensions</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Cut</th><th>Typical use</th><th>What to measure</th></tr></thead><tbody>
+<tr><td>1/4 straight cut</td><td>Retail and food service</td><td>Cross-section, length distribution, breakage</td></tr>
+<tr><td>Crinkle cut</td><td>Food service, retail, private label</td><td>Ridge depth, cut integrity, surface area</td></tr>
+<tr><td>Shoestring / other</td><td>Quick-service and snack</td><td>Dimensions, oil pick-up and cook time</td></tr>
+</tbody></table></div>
+
+<h2>Solids, oil and blanch</h2>
+<p>Potato solids affect yield and texture. Oil pick-up affects the eating quality and the nutritional panel. Blanching and drying affect colour and the final crispness. Ask for the typical values and the test method; a single number without a method is not a specification.</p>
+<p>The same potato variety can produce different results after storage, so the lot history matters. For a repeat order, compare the new lot with the approved sample under the same cooking conditions.</p>
+
+<h2>Coating and private label</h2>
+<p>If the product is coated, confirm the coating type, pick-up level and allergen status. For private label, confirm the bag format, artwork approval, pallet pattern and the labelling rules of the destination. These items sit outside the potato specification but decide whether the shipment can be sold.</p>
+
+<h2>Product examples</h2>
+<p>Compare the <a href="/1-4-french-fries-mccain-in-bulk-manufacturer-direct/">1/4-cut frozen fries</a> with the <a href="/chinese-french-fries-crinkle-cut/">crinkle-cut fries</a>. Both are potato products, but the cut, surface area and cooking behaviour are different. The <a href="/potato-ingredients/">Potato Ingredients pillar</a> explains how frozen fries fit alongside flakes and flour.</p>
+
+<h2>FAQ</h2>
+<h3>Does a thicker cut always mean a softer fry?</h3>
+<p>Not always. Solids, blanch, drying and cooking method also matter. A thicker cut can be crisp outside and fluffy inside if the process is designed for it.</p>
+<h3>What is the most important test?</h3>
+<p>Cook the sample the way your customer will cook it, then measure yield, colour, crispness and holding time. A raw-sample inspection is not enough.</p>
+<h3>Can I use the same specification for retail and food service?</h3>
+<p>Sometimes, but the pack, cook instructions and holding requirements usually differ. Confirm both the product and the pack before approving.</p>
+
+<h2>Related guides</h2>
+<p>Read the <a href="/french-fries-hs-code-20041000-more-useful-information-for-importers/">French fries HS code guide</a> and the <a href="/potato-deep-processing/">potato deep-processing guide</a>.</p>
+`;
+---
+
+<ArticleLayout title={page.title} description={page.description} canonical={page.canonical} author={page.author} date={page.date} hreflang={hreflang} bodyHtml={bodyHtml} />

@@ -1,0 +1,52 @@
+---
+import ArticleLayout from "../../layouts/ArticleLayout.astro";
+
+const page = {
+  title: "Red Kidney Bean Size Grades: Buyer Guide | Dinweys",
+  description:
+    "How red kidney bean size grades, colour, moisture, defects and cleaning standards change yield, appearance and the right application.",
+  canonical: "/red-kidney-bean-size-grades/",
+  author: "Dinweys Product Team",
+  date: "2026-12-05",
+};
+const hreflang =
+  '<link rel="alternate" hreflang="en" href="https://dinweys.com/red-kidney-bean-size-grades/" /> <link rel="alternate" hreflang="x-default" href="https://dinweys.com/red-kidney-bean-size-grades/" />';
+const bodyHtml = `
+<p><strong>Short answer:</strong> red kidney bean grades are defined by size, colour, moisture and defect level, not by the name alone. A retail pack and a canning line can use the same variety but need different acceptance limits.</p>
+
+<h2>Why size grade matters</h2>
+<p>Size affects appearance, cooking uniformity and the number of beans per pack. A narrow size distribution gives a more consistent retail look and a more predictable soak and cook. A wide distribution may be acceptable for a processed product but not for premium retail.</p>
+
+<h2>What to put in the specification</h2>
+<div class="table-wrap"><table class="data-table"><thead><tr><th>Attribute</th><th>Why it matters</th><th>Acceptance question</th></tr></thead><tbody>
+<tr><td>Size grade</td><td>Appearance and cook uniformity</td><td>Screen size or mm range?</td></tr>
+<tr><td>Colour</td><td>Retail and finished-product appearance</td><td>Uniform dark red or mixed?</td></tr>
+<tr><td>Moisture</td><td>Storage stability and yield</td><td>What is the maximum?</td></tr>
+<tr><td>Defective beans</td><td>Yield, labour and customer complaints</td><td>Broken, shrivelled, discoloured?</td></tr>
+<tr><td>Foreign matter</td><td>Food safety and cleaning cost</td><td>Stones, plant matter, dust?</td></tr>
+</tbody></table></div>
+
+<h2>Colour and cleaning</h2>
+<p>Colour is not a single number. Ask how the supplier evaluates it: visual comparator, instrument or both. Cleaning should be described as a process, not only as “machine cleaned”. For a retail buyer, the percentage of discoloured or broken beans is often more important than the average size.</p>
+
+<h2>Application fit</h2>
+<p>Retail packs value uniformity and appearance. Food service may care more about cooking yield and holding. Canning and ready-meal processing need a consistent soak and texture. State the application in the enquiry so the supplier can recommend the right grade rather than sending the cheapest lot.</p>
+<p>For the product page, see <a href="/red-kidney-beans/">bulk red kidney beans</a>. For the wider family, read the <a href="/beans-pulses/">Beans &amp; Pulses pillar</a> and <a href="/what-are-red-kidney-beans/">what red kidney beans are</a>.</p>
+
+<h2>Sampling and approval</h2>
+<p>Ask for a sample from the production lot and test the same attributes you will measure on arrival. Keep the approved sample with the purchase order. A sample selected by hand from a different grade is not evidence of the commercial lot.</p>
+
+<h2>FAQ</h2>
+<h3>Is a larger bean always better?</h3>
+<p>No. The right size depends on the pack, the cooking process and the customer. Uniformity is usually more valuable than a headline size.</p>
+<h3>What causes colour variation?</h3>
+<p>Variety, growing conditions, storage and processing can all contribute. Ask for the lot history and a colour standard agreed before shipment.</p>
+<h3>Can I use the same grade for retail and canning?</h3>
+<p>Sometimes, but the acceptance limits and the cost of defects are different. Test the actual application before standardising.</p>
+
+<h2>Related guides</h2>
+<p>Continue with <a href="/red-beans-vs-kidney-beans/">red beans versus kidney beans</a>, <a href="/are-kidney-beans-good-for-you/">kidney bean nutrition</a>, and the <a href="/fava-bean-processing-specification/">fava bean processing guide</a>.</p>
+`;
+---
+
+<ArticleLayout title={page.title} description={page.description} canonical={page.canonical} author={page.author} date={page.date} hreflang={hreflang} bodyHtml={bodyHtml} />
