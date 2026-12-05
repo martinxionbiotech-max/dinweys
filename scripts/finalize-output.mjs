@@ -134,4 +134,23 @@ if (fs.existsSync(sitemapFile)) {
   );
 }
 
+// Redirect empty translation stubs to their English equivalent, or to the
+// product index when no English counterpart exists. This keeps the 301/302
+// behavior in the deployed static output (Cloudflare Pages _redirects).
+const redirects = [];
+for (const route of noindex) {
+  const parts = route.split("/").filter(Boolean);
+  const lang = LANGS.has(parts[0]) ? parts[0] : "";
+  const english = lang
+    ? `/${parts.slice(1).join("/")}/`.replace(/\/+/g, "/")
+    : "/products/";
+  if (english !== route && routes.has(english)) {
+    redirects.push(`${route} ${english} 301`);
+  } else if (route !== "/products/") {
+    redirects.push(`${route} /products/ 301`);
+  }
+}
+fs.writeFileSync(path.join(dist, "_redirects"), `${redirects.join("\n")}\n`);
+console.log(`[finalize-output] redirects=${redirects.length}`);
+
 console.log(`[finalize-output] pages=${files.length} noindex=${noindex.size} sitemap=${fs.existsSync(sitemapFile)}`);
