@@ -35,7 +35,8 @@ function pathFromHref(href) {
   try {
     const url = new URL(href, "https://dinweys.com");
     if (url.hostname !== "dinweys.com" && url.hostname !== "www.dinweys.com") return null;
-    return url.pathname.endsWith("/") ? url.pathname : `${url.pathname}/`;
+    const decoded = decodeURI(url.pathname);
+    return decoded.endsWith("/") ? decoded : `${decoded}/`;
   } catch {
     return null;
   }
@@ -78,9 +79,27 @@ for (const file of files) {
       return `${pre}/milk-thistle-seed-bulk-north-china-production/${post}`;
     }
     const targetParts = target.split("/").filter(Boolean);
+    if (target.includes("/how-to-eat-sunflower-seeds")) {
+      const lang = LANGS.has(targetParts[0]) ? targetParts[0] : "";
+      const actual = `/${lang ? `${lang}/` : ""}how-to-eat-sunflower-seeds？/`;
+      if (routes.has(actual)) return `${pre}${actual}${post}`;
+    }
+    if (/\/blog\/page\/\d+\//.test(target)) {
+      const lang = LANGS.has(targetParts[0]) ? targetParts[0] : "";
+      const blog = `/${lang ? `${lang}/` : ""}blog/`;
+      if (routes.has(blog)) return `${pre}${blog}${post}`;
+    }
     if (LANGS.has(targetParts[0]) && targetParts.length > 1) {
       const english = `/${targetParts.slice(1).join("/")}/`;
       if (routes.has(english)) return `${pre}${english}${post}`;
+    }
+    if (target.includes("/product/")) {
+      const product = target.replace("/product/", "/");
+      if (routes.has(product)) return `${pre}${product}${post}`;
+    }
+    if (target.includes("/product-category/")) {
+      const products = `${prefix}/products/`;
+      if (routes.has(products)) return `${pre}${products}${post}`;
     }
     if (target.includes("/product-category/sesame-series")) return `${pre}/products/${post}`;
     return match;

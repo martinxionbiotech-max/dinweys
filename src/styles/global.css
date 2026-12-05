@@ -386,6 +386,9 @@ h2.sec-title {
   inset-inline-end: 0;
   top: calc(100% + 0.65rem);
   width: min(380px, calc(100vw - 2.5rem));
+  max-height: calc(100vh - var(--header-h) - 1.5rem);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -693,6 +696,26 @@ table.data-table, table {
   font-weight: 700;
   color: var(--primary-dark);
   white-space: nowrap;
+}
+
+/* Harmonize hard-coded legacy inline table colors */
+.article-body td[style],
+.entry-content td[style],
+.product-desc td[style],
+.article-body th[style],
+.entry-content th[style],
+.product-desc th[style] {
+  border-color: var(--border) !important;
+}
+.article-body th[style*="#f2f2f2"],
+.entry-content th[style*="#f2f2f2"],
+.product-desc th[style*="#f2f2f2"] {
+  background-color: var(--bg-alt) !important;
+}
+.article-body td[style*="#f2f2f2"],
+.entry-content td[style*="#f2f2f2"],
+.product-desc td[style*="#f2f2f2"] {
+  background-color: transparent !important;
 }
 
 /* ---------- Callout / quote ---------- */
