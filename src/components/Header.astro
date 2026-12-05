@@ -82,6 +82,21 @@ const navLabel = (key: string, label: string) => {
       ))}
     </nav>
 
+    <details class="mobile-nav">
+      <summary aria-label="Open navigation">
+        <span>Menu</span>
+        <span class="mobile-nav-icon" aria-hidden="true"></span>
+      </summary>
+      <div class="mobile-nav-panel">
+        {NAV.map((item) => (
+          <a href={navHref(item.key)}>{navLabel(item.key, item.label)}</a>
+        ))}
+        <a class="mobile-nav-quote" href={`${prefix}/contact-us/`}>
+          {isLangPage ? "询价" : "Get a Quote"}
+        </a>
+      </div>
+    </details>
+
     <div class="lang-switch">
       <details class="nav-drop">
         <summary>{languages.find((l) => l.code === (isLangPage ? currentLang : "en"))?.flag ?? "🌐"}</summary>
@@ -117,4 +132,36 @@ const navLabel = (key: string, label: string) => {
   }
   .nav-drop-menu a:hover { background: var(--bg-alt); color: var(--primary); text-decoration: none; }
   .header-cta { margin-left: 0.2rem; }
+
+  .mobile-nav { display: none; }
+  .mobile-nav summary {
+    list-style: none; cursor: pointer; display: flex; align-items: center; gap: 0.55rem;
+    color: var(--ink); font-weight: 700; font-size: 0.88rem; padding: 0.5rem 0.7rem;
+    border: 1px solid var(--border); border-radius: 999px; background: #fffdf8;
+  }
+  .mobile-nav summary::-webkit-details-marker { display: none; }
+  .mobile-nav-icon {
+    width: 16px; height: 10px; display: inline-block; position: relative;
+    border-top: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  }
+  .mobile-nav-panel {
+    position: absolute; left: 1rem; right: 1rem; top: calc(100% + 0.6rem);
+    background: #fffdf8; border: 1px solid var(--border); border-radius: 12px;
+    box-shadow: var(--shadow-lg); padding: 0.6rem; z-index: 210;
+    display: grid; gap: 0.15rem;
+  }
+  .mobile-nav-panel a {
+    display: block; padding: 0.8rem 0.9rem; border-radius: 8px;
+    color: var(--ink-soft); font-weight: 600;
+  }
+  .mobile-nav-panel a:hover { background: var(--bg-alt); color: var(--primary); text-decoration: none; }
+  .mobile-nav-panel .mobile-nav-quote {
+    margin-top: 0.35rem; background: var(--primary); color: #fff; text-align: center;
+  }
+  .mobile-nav-panel .mobile-nav-quote:hover { background: var(--primary-dark); color: #fff; }
+  @media (max-width: 900px) {
+    .site-nav { display: none; }
+    .mobile-nav { display: block; position: relative; margin-left: auto; }
+    .header-cta { display: none; }
+  }
 </style>
