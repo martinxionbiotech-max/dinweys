@@ -1,0 +1,123 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const page = {
+  title: "Bulk Grains & Millets | Quinoa, Buckwheat, Millet",
+  description:
+    "Bulk quinoa, buckwheat and millet from North China: product forms, grades, gluten and identity questions, applications, packing and sourcing checks.",
+  canonical: "/grains-millets/",
+};
+
+const hreflang =
+  '<link rel="alternate" hreflang="en" href="https://dinweys.com/grains-millets/" /> <link rel="alternate" hreflang="x-default" href="https://dinweys.com/grains-millets/" />';
+
+const collection = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "Grains and Millets",
+  url: "https://dinweys.com/grains-millets/",
+  description: page.description,
+  hasPart: [
+    { "@type": "Product", name: "Bulk Quinoa", url: "https://dinweys.com/dinweys-bulk-quinoa/" },
+    { "@type": "Product", name: "Bulk Buckwheat", url: "https://dinweys.com/china-buckwheat-manufacturer-supply-in-bulk/" },
+    { "@type": "Product", name: "Hebei Millet", url: "https://dinweys.com/2024-2025-new-best-hebei-millet-dinweys/" }
+  ],
+};
+
+const faqJson = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "Are quinoa, buckwheat and millet gluten-free?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "The raw grains are naturally gluten-free, but the finished product can be affected by cleaning, milling, storage or cross-contact. Ask for the product-specific allergen and gluten statement; do not rely on the botanical name alone."
+      }
+    },
+    {
+      "@type": "Question",
+      name: "What is the difference between quinoa and korralu?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Korralu is a millet name used in some regions; quinoa is a different plant and a different commercial product. Do not substitute one for the other without confirming the botanical identity and the application."
+      }
+    },
+    {
+      "@type": "Question",
+      name: "What should a bulk grain specification include?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Include the species or trade type, grade, moisture, purity, foreign matter, broken or defective grains, packing and the intended market. Ask for a lot-specific certificate and a retained sample."
+      }
+    }
+  ]
+};
+
+const breadcrumbLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://dinweys.com/" },
+    { "@type": "ListItem", position: 2, name: "Products", item: "https://dinweys.com/products/" },
+    { "@type": "ListItem", position: 3, name: "Grains and Millets", item: "https://dinweys.com/grains-millets/" }
+  ]
+};
+---
+
+<BaseLayout title={page.title} description={page.description} canonical={page.canonical} hreflang={hreflang} ogType="website" jsonLd={[collection, faqJson, breadcrumbLd]}>
+  <article class="container article-shell">
+    <nav class="crumblist" aria-label="Breadcrumb">
+      <a href="/">Home</a><span aria-hidden="true">›</span>
+      <a href="/products/">Products</a><span aria-hidden="true">›</span>
+      <span class="crumb-current">Grains &amp; Millets</span>
+    </nav>
+
+    <header class="article-header">
+      <h1 class="article-title">Bulk Grains and Millets for Food Buyers</h1>
+      <p class="lead">Quinoa, buckwheat and millet are often grouped as “healthy grains”, but they are different crops with different trade names, processing routes and specification risks.</p>
+    </header>
+
+    <div class="article-body">
+      <p><strong>Short answer:</strong> confirm the botanical identity, the product form and the grade before comparing price. Quinoa, buckwheat and millet can all be supplied in bulk, but they do not share the same cleaning, milling or gluten-free documentation.</p>
+
+      <h2>Product map</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Product</th><th>Typical form</th><th>First specification question</th></tr></thead>
+          <tbody>
+            <tr><td><a href="/dinweys-bulk-quinoa/">Bulk quinoa</a></td><td>Whole grain, rice-style or flour</td><td>Species, colour, saponin treatment and purity</td></tr>
+            <tr><td><a href="/china-buckwheat-manufacturer-supply-in-bulk/">Bulk buckwheat</a></td><td>Raw or roasted groats, flour</td><td>Hulled or unhulled, particle size and purity</td></tr>
+            <tr><td><a href="/2024-2025-new-best-hebei-millet-dinweys/">Hebei millet</a></td><td>Whole grain, cleaned or milled</td><td>Variety, cleaning standard, moisture and foreign matter</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Identity comes before price</h2>
+      <p>“Quinoa” can refer to different colour types and grades; “buckwheat” can mean raw groats, roasted groats or flour; “millet” is a group of small-seeded grasses, not a single species. The specification should name the product form and the trade grade, not only the category.</p>
+      <p>The <a href="/is-quinoa-and-korralu-same/">quinoa versus korralu</a> question is a useful example: a regional millet name and quinoa are not interchangeable. For buckwheat, read <a href="/is-buckwheat-a-grain-or-a-seed-you-must-guess-wrong/">whether buckwheat is a grain or a seed</a> and <a href="/is-buckwheat-chametz/">the chametz question</a> before making a religious or allergen claim.</p>
+
+      <h2>Gluten and allergen claims</h2>
+      <p>Quinoa, buckwheat and millet are naturally gluten-free crops, but “gluten-free” is a finished-product claim. Cleaning lines, shared milling equipment, dust and packing can introduce cross-contact. Ask for the product-specific allergen statement and the controls behind it; a botanical description is not a certificate.</p>
+
+      <h2>Applications and processing</h2>
+      <p>Quinoa is used in retail packs, salads, ready meals and bakery blends. Buckwheat is used in noodles, bakery, groats and flour blends; roasted buckwheat has a different flavour and hydration behaviour from raw groats. Millet is used in porridge, flour blends, snacks and bird-food applications.</p>
+      <p>For each application, ask for the particle size, moisture, purity and the expected cooking or hydration behaviour. A flour specification is not the same as a whole-grain specification, even when both come from the same crop.</p>
+
+      <h2>Quality and storage</h2>
+      <p>Grains should be assessed for moisture, foreign matter, broken or shrivelled kernels, pest damage and off-odour. Store in a cool, dry place protected from pests and strong odours. The shelf-life statement should match the packing and the storage conditions; do not assume a generic period across whole grain, flour and roasted products.</p>
+
+      <h2>FAQ</h2>
+      <h3>Is quinoa a grain?</h3>
+      <p>Quinoa is a seed crop used like a grain in cooking. The commercial classification is less important than the specification and the labelling claim for the destination market.</p>
+      <h3>Can quinoa expire?</h3>
+      <p>Yes, shelf life depends on moisture, packing, storage and the oil content of the particular product. Read <a href="/can-quinoa-expire/">the storage guide</a> and confirm the current lot statement.</p>
+      <h3>Can I buy organic or identity-preserved lots?</h3>
+      <p>Availability depends on the product and the season. Ask for the certification or identity-preservation documentation before assuming it is available; do not rely on a generic website claim.</p>
+
+      <h2>Related product pillars</h2>
+      <p>Continue with <a href="/potato-ingredients/">potato ingredients</a>, <a href="/beans-pulses/">beans and pulses</a>, or <a href="/seeds-kernels/">seeds and kernels</a>. The full <a href="/products/">product catalogue</a> lists the individual product pages.</p>
+    </div>
+  </article>
+</BaseLayout>

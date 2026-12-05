@@ -1,0 +1,133 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const page = {
+  title: "Bulk Seeds & Kernels: Sunflower, Sesame, Flax | Dinweys",
+  description:
+    "A buyer's guide to bulk sunflower kernels, black sesame, flaxseed ingredients and milk thistle: grades, storage, applications and documentation.",
+  canonical: "/seeds-kernels/",
+};
+
+const hreflang =
+  '<link rel="alternate" hreflang="en" href="https://dinweys.com/seeds-kernels/" /> <link rel="alternate" hreflang="x-default" href="https://dinweys.com/seeds-kernels/" />';
+
+const collection = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "Seeds and Kernels",
+  url: "https://dinweys.com/seeds-kernels/",
+  description: page.description,
+  hasPart: [
+    { "@type": "Product", name: "Bulk Sunflower Kernels", url: "https://dinweys.com/bulk-sunflower-kernels/" },
+    { "@type": "Product", name: "Selected Black Sesame", url: "https://dinweys.com/selected-black-sesame/" },
+    { "@type": "Product", name: "Brown Flaxseed", url: "https://dinweys.com/dinweys-bulk-brown-flaxseed/" },
+    { "@type": "Product", name: "Hulled Flaxseed", url: "https://dinweys.com/dinweys-flaxseed-kernels-oem-support/" },
+    { "@type": "Product", name: "Flaxseed Hulls", url: "https://dinweys.com/bulk-flaxseed-hulls-linseed-2025-new/" },
+    { "@type": "Product", name: "Flaxseed Meal", url: "https://dinweys.com/flaxseed-meal-bulk/" },
+    { "@type": "Product", name: "Flaxseed Gum Powder", url: "https://dinweys.com/flaxseed-gum-powder-55-purity-manufacturer-direct/" },
+    { "@type": "Product", name: "Milk Thistle Seed", url: "https://dinweys.com/milk-thistle-seed-bulk-north-china-production/" }
+  ],
+};
+
+const faqJson = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "What is the difference between flaxseed kernels, hulls and meal?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Kernels are the whole hulled seed; hulls are the outer fraction; meal is milled seed. They have different fibre, oil and hydration behaviour and should not be substituted without reformulating the application."
+      }
+    },
+    {
+      "@type": "Question",
+      name: "How should bulk seeds be stored?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Keep them cool, dry, away from strong odours and protected from pests. Shelf life depends on the oil content, packing and storage conditions; confirm the current lot statement."
+      }
+    },
+    {
+      "@type": "Question",
+      name: "Can I get a sample before a bulk order?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Yes, for most products a sample can be arranged. The sample should come from the production specification and lot family you intend to buy, and it should be tested in your actual application."
+      }
+    }
+  ]
+};
+
+const breadcrumbLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://dinweys.com/" },
+    { "@type": "ListItem", position: 2, name: "Products", item: "https://dinweys.com/products/" },
+    { "@type": "ListItem", position: 3, name: "Seeds and Kernels", item: "https://dinweys.com/seeds-kernels/" }
+  ]
+};
+---
+
+<BaseLayout title={page.title} description={page.description} canonical={page.canonical} hreflang={hreflang} ogType="website" jsonLd={[collection, faqJson, breadcrumbLd]}>
+  <article class="container article-shell">
+    <nav class="crumblist" aria-label="Breadcrumb">
+      <a href="/">Home</a><span aria-hidden="true">›</span>
+      <a href="/products/">Products</a><span aria-hidden="true">›</span>
+      <span class="crumb-current">Seeds &amp; Kernels</span>
+    </nav>
+
+    <header class="article-header">
+      <h1 class="article-title">Bulk Seeds and Kernels: A Buyer's Guide</h1>
+      <p class="lead">Sunflower, black sesame, flaxseed and milk thistle are often grouped as “seeds”, but they have different oil content, cleaning requirements and applications. This guide separates the decisions that actually matter.</p>
+    </header>
+
+    <div class="article-body">
+      <p><strong>Short answer:</strong> specify the product form first — whole seed, kernel, hull, meal or gum — then set the grade, moisture, purity and packing. A low price per tonne is meaningless if the form or cleaning standard does not match the application.</p>
+
+      <h2>Product map</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Product</th><th>Typical application</th><th>First check</th></tr></thead>
+          <tbody>
+            <tr><td><a href="/bulk-sunflower-kernels/">Sunflower kernels</a></td><td>Bakery, confectionery, snacks and topping</td><td>Size, colour, broken kernels and moisture</td></tr>
+            <tr><td><a href="/selected-black-sesame/">Selected black sesame</a></td><td>Bakery, confectionery, paste and oil</td><td>Colour uniformity, purity and foreign matter</td></tr>
+            <tr><td><a href="/dinweys-bulk-brown-flaxseed/">Brown flaxseed</a></td><td>Milling, bakery and selected feed use</td><td>Cleaning, moisture, oil content and purity</td></tr>
+            <tr><td><a href="/dinweys-flaxseed-kernels-oem-support/">Hulled flaxseed</a></td><td>Food formulations and private label</td><td>Kernel integrity, colour and packing</td></tr>
+            <tr><td><a href="/bulk-flaxseed-hulls-linseed-2025-new/">Flaxseed hulls</a></td><td>Fibre-rich formulations</td><td>Fibre fraction, purity and moisture</td></tr>
+            <tr><td><a href="/flaxseed-meal-bulk/">Flaxseed meal</a></td><td>Bakery and nutritional blends</td><td>Particle size, oil content and stability</td></tr>
+            <tr><td><a href="/flaxseed-gum-powder-55-purity-manufacturer-direct/">Flaxseed gum powder</a></td><td>Thickening and functional blends</td><td>Purity, viscosity and dispersion</td></tr>
+            <tr><td><a href="/milk-thistle-seed-bulk-north-china-production/">Milk thistle seed</a></td><td>Botanical processing and extraction</td><td>Cleanliness, moisture and lot identity</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Flaxseed is a family, not one product</h2>
+      <p>Flaxseed kernels, hulls, meal and gum are different commercial fractions. The kernel contains the oil-rich interior; the hull is the outer fibre fraction; the meal is milled seed; the gum is a functional extract. Substituting one for another changes water absorption, texture and fibre content.</p>
+      <p>Read <a href="/flaxseeds-kernel-vs-hull-what-are-the-differences-in-use/">flaxseed kernel versus hull</a> and <a href="/flaxseed-hulls-benefits-nutrition-applications-and-market-insights/">flaxseed hull applications</a> before choosing a grade. If gluten is part of your specification, read <a href="/is-flaxseed-gluten-free-the-details-you-must-know/">the gluten-free guide</a> and request the product-specific statement.</p>
+
+      <h2>Sunflower and sesame</h2>
+      <p>Sunflower kernels are selected on size, colour, broken-kernel percentage, moisture and foreign matter. Bakery and confectionery buyers may prefer a different size from snack manufacturers. Read <a href="/what-are-sunflower-seeds/">what sunflower seeds are</a>, <a href="/sunflower-seeds-for-planting-vs-consumption/">planting versus consumption</a>, and <a href="/do-sunflower-seeds-go-bad-an-in-depth-guide-on-spoilage-types-causes-and-safe-storage/">spoilage and storage</a>.</p>
+      <p>Black sesame is selected on colour, cleanliness, moisture and oil content. The main trade question is whether the offer is selected, double-cleaned or a standard grade. See <a href="/what-is-black-sesame-how-much-do-you-know-about-it/">black sesame basics</a> and <a href="/black-sesame-vs-white-sesame-what-are-the-differences-and-uses/">black versus white sesame</a>.</p>
+
+      <h2>Milk thistle and botanical identity</h2>
+      <p>Milk thistle seed is a botanical raw material, not a food garnish. The buyer should confirm the species, cleaned seed form, moisture, foreign matter and the intended extraction or processing route. The commercial lot should be traceable and the documents should match the destination requirements.</p>
+
+      <h2>Quality and storage</h2>
+      <p>Oil-bearing seeds are sensitive to heat, moisture and oxidation. Ask for the current moisture, oil content and purity; confirm the packing material and the shelf-life statement. Store in a cool, dry place away from strong odours and direct sunlight. Retain a sample from each lot so colour, odour and cleanliness can be compared over time.</p>
+
+      <h2>FAQ</h2>
+      <h3>Are these products gluten-free?</h3>
+      <p>The raw seed may not contain gluten, but the finished product can be affected by cleaning, processing or cross-contact. Ask for the product-specific allergen statement; do not infer it from the botanical name.</p>
+      <h3>Can I mix several seeds in one shipment?</h3>
+      <p>It may be possible, but each product needs its own specification, packing and lot identification. Mixed shipments also need a clear pallet plan and destination document check.</p>
+      <h3>What packing is available?</h3>
+      <p>Packing depends on the product and the order volume. Common formats include food-grade bags and bulk bags; confirm the liner, pallet pattern and labelling before the order.</p>
+
+      <h2>Related product pillars</h2>
+      <p>Continue with <a href="/potato-ingredients/">potato ingredients</a>, <a href="/beans-pulses/">beans and pulses</a>, or <a href="/grains-millets/">grains and millets</a>. The <a href="/products/">product catalogue</a> lists the individual specifications.</p>
+    </div>
+  </article>
+</BaseLayout>
