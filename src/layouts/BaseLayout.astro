@@ -43,6 +43,15 @@ const cleanTitle = title.replace(/\u200b/gi, "").trim();
 const hasBrand = cleanTitle.toUpperCase().includes("DINWEYS") || cleanTitle.toLowerCase().includes("dinweys");
 const baseTitle = cleanTitle || BRAND;
 const fullTitle = hasBrand ? baseTitle : `${baseTitle} | ${BRAND_SHORT}`;
+const fitMetaTitle = (value: string, max = 60) => {
+  if (value.length <= max) return value;
+  const cut = value.slice(0, max - 1);
+  const lastSpace = cut.lastIndexOf(" ");
+  return `${(lastSpace > max * 0.62 ? cut.slice(0, lastSpace) : cut).trim()}…`;
+};
+const metaTitle = fitMetaTitle(fullTitle);
+const fallbackDescription = "North China potato and grain ingredient manufacturer supplying potato flakes, frozen fries, starches, beans and seeds worldwide.";
+const pageDescription = (description || fallbackDescription).trim().slice(0, 160);
 
 const canonicalUrl = canonical
   ? (canonical.startsWith("http") ? canonical : SITE + canonical)
@@ -161,16 +170,17 @@ const breadcrumbJsonLd = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{fullTitle}</title>
-    <meta name="description" content={description} />
+    <title>{metaTitle}</title>
+    <meta name="description" content={pageDescription} />
     <link rel="canonical" href={canonicalUrl} />
     {hreflang && <Fragment set:html={hreflang} />}
     <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"} />
+    <meta name="theme-color" content="#f7f3ea" />
     {author && <meta name="author" content={author} />}
 
     <meta property="og:site_name" content={BRAND} />
-    <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={metaTitle} />
+    <meta property="og:description" content={pageDescription} />
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImage.startsWith("http") ? ogImage : SITE + ogImage} />
@@ -178,8 +188,8 @@ const breadcrumbJsonLd = {
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content={canonicalUrl} />
-    <meta name="twitter:title" content={fullTitle} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:title" content={metaTitle} />
+    <meta name="twitter:description" content={pageDescription} />
     <meta name="twitter:image" content={ogImage.startsWith("http") ? ogImage : SITE + ogImage} />
 
     {datePublished && <meta property="article:published_time" content={datePublished} />}
@@ -199,7 +209,7 @@ const breadcrumbJsonLd = {
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <Header />
-    <main id="main">
+    <main id="main" class="site-main">
       <slot />
     </main>
     <Footer />

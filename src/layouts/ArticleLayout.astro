@@ -30,23 +30,27 @@ const fmtDate = date
   : null;
 
 const initial = (author || "D").trim().charAt(0).toUpperCase();
+const normalizedBody = bodyHtml.replace(
+  /<h1(\s[^>]*)?>([\s\S]*?)<\/h1>/gi,
+  "<h2$1>$2</h2>",
+);
 ---
 
 <BaseLayout title={title} hreflang={hreflang} description={description} canonical={canonical} ogType="article" ogImage={ogImage} author={author} datePublished={date} dateModified={date}>
-  <div class="container article-shell">
-    <nav class="crumblist" aria-label="Breadcrumb">
-      <a href="/">Home</a>
-      <span aria-hidden="true">›</span>
-      <a href="/blog/">Blog</a>
-      <span aria-hidden="true">›</span>
-      <span class="crumb-current">{title}</span>
-    </nav>
+  <header class="page-head">
+    <div class="container article-shell">
+      <nav class="crumblist" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">›</span>
+        <a href="/blog/">{breadcrumbLabel}</a>
+        <span aria-hidden="true">›</span>
+        <span class="crumb-current">{title}</span>
+      </nav>
 
-    <article class="post">
       <header class="article-header">
         <h1 class="article-title">{title}</h1>
         <div class="article-meta">
-          <span class="ava">{initial}</span>
+          <span class="ava" aria-hidden="true">{initial}</span>
           <span>By <strong>{author}</strong></span>
           {fmtDate && (
             <>
@@ -56,8 +60,12 @@ const initial = (author || "D").trim().charAt(0).toUpperCase();
           )}
         </div>
       </header>
+    </div>
+  </header>
 
-      <div class="article-body" set:html={bodyHtml} />
+  <div class="container article-shell">
+    <article class="post">
+      <div class="article-body" set:html={normalizedBody} />
 
       <footer class="article-cta">
         <h3>Looking for premium potato flakes, frozen fries, or starches?</h3>

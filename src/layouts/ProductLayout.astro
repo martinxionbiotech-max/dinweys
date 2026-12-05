@@ -28,6 +28,10 @@ const {
 } = Astro.props;
 
 const mainImage = gallery[0] || ogImage;
+const normalizedDescription = descriptionHtml.replace(
+  /<h1(\s[^>]*)?>([\s\S]*?)<\/h1>/gi,
+  "<h2$1>$2</h2>",
+);
 ---
 
 <BaseLayout title={title} hreflang={hreflang} description={description} canonical={canonical} ogType="product" ogImage={mainImage}>
@@ -41,7 +45,7 @@ const mainImage = gallery[0] || ogImage;
     </nav>
 
     <div class="product-grid">
-      <div class="product-gallery">
+      <figure class="product-gallery">
         <div class="g-main">
           {mainImage ? (
             <img src={mainImage} alt={title} width="600" height="600" loading="eager" />
@@ -49,13 +53,13 @@ const mainImage = gallery[0] || ogImage;
             <div class="g-placeholder">No image</div>
           )}
         </div>
-      </div>
+      </figure>
 
       <div class="product-info">
         {category && <span class="product-cat">{category}</span>}
         <h1 class="product-title">{title}</h1>
         {price && <p class="product-price">{price}</p>}
-        <div class="product-desc" set:html={descriptionHtml} />
+        <div class="product-desc" set:html={normalizedDescription} />
         <div class="product-cta">
           <a class="btn" href="/contact-us/">Request a Quote</a>
           <a class="btn outline" href="/products/">Browse All Products</a>
@@ -64,7 +68,7 @@ const mainImage = gallery[0] || ogImage;
     </div>
 
     {related.length > 0 && (
-      <section class="section" style="padding-top:3rem">
+      <section class="section" style="padding-top:3.5rem">
         <span class="kicker">You may also like</span>
         <h2 class="sec-title">Related Products</h2>
         <div class="card-grid">
@@ -72,12 +76,12 @@ const mainImage = gallery[0] || ogImage;
             <div class="card">
               {r.image && (
                 <div class="thumb">
-                  <img src={r.image} alt={r.name} loading="lazy" />
+                  <a href={r.href}><img src={r.image} alt={r.name} loading="lazy" /></a>
                 </div>
               )}
               <div class="body">
                 <h3><a href={r.href}>{r.name}</a></h3>
-                <a class="link" href={r.href}>View product →</a>
+                <a class="link" href={r.href}>View product <span class="arr">→</span></a>
               </div>
             </div>
           ))}
@@ -86,13 +90,3 @@ const mainImage = gallery[0] || ogImage;
     )}
   </div>
 </BaseLayout>
-
-<style>
-  .product-info .product-price {
-    font-size: 1.6rem; font-weight: 800; color: var(--primary); margin: 0.4rem 0 1rem;
-  }
-  .g-placeholder {
-    color: var(--ink-muted); font-size: 0.9rem;
-    display: flex; align-items: center; justify-content: center; height: 100%;
-  }
-</style>

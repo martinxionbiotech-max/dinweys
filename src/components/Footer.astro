@@ -19,19 +19,17 @@ const links = [
 <footer class="site-footer">
   <div class="container footer-inner">
     <div class="footer-col">
-      <div class="footer-brand">
-        <img src="/images/cropped-logo2-2.jpg" alt="Dinweys Company Logo" width="142" height="75" loading="lazy" />
-      </div>
+      <img class="footer-brand-img" src="/images/cropped-logo2-2.jpg" alt="Dinweys Company Logo" width="142" height="75" loading="lazy" />
       <p class="footer-tagline">Provide the best potato products</p>
     </div>
 
     <div class="footer-col">
       <h2>Quick Links</h2>
-      <address>
+      <ul class="footer-links">
         {links.map((l) => (
-          <p><a href={`${prefix}${l.href}`}>{l.label}</a></p>
+          <li><a href={`${prefix}${l.href}`}>{l.label}</a></li>
         ))}
-      </address>
+      </ul>
     </div>
 
     <div class="footer-col">

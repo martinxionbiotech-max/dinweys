@@ -62,106 +62,72 @@ const navHref = (key: string) => {
 const navLabel = (key: string, label: string) => {
   return isLangPage ? (NAV_LABELS[currentLang]?.[key] ?? label) : label;
 };
+
+const currentFlag = languages.find((l) => l.code === (isLangPage ? currentLang : "en"))?.flag ?? "🌐";
+const ctaLabel = isLangPage ? "询价" : "Get a Quote";
+const isActive = (key: string) =>
+  Astro.url.pathname.replace(/\/+$/, "").endsWith(key) ||
+  (key === "home" && Astro.url.pathname === `${prefix}/`);
 ---
 
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href={`${prefix}/`}>
-      <span class="dot"></span>
-      <span>dinweys</span>
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">dinweys</span>
     </a>
 
     <nav class="site-nav" aria-label="Primary">
       {NAV.map((item) => (
-        <a
-          href={navHref(item.key)}
-          class={Astro.url.pathname.replace(/\/+$/, "").endsWith(item.key) || (item.key === "home" && Astro.url.pathname === `${prefix}/`) ? "active" : undefined}
-        >
+        <a href={navHref(item.key)} class={isActive(item.key) ? "active" : undefined}>
           {navLabel(item.key, item.label)}
         </a>
       ))}
     </nav>
 
-    <details class="mobile-nav">
-      <summary aria-label="Open navigation">
-        <span>Menu</span>
-        <span class="mobile-nav-icon" aria-hidden="true"></span>
-      </summary>
-      <div class="mobile-nav-panel">
-        {NAV.map((item) => (
-          <a href={navHref(item.key)}>{navLabel(item.key, item.label)}</a>
-        ))}
-        <a class="mobile-nav-quote" href={`${prefix}/contact-us/`}>
-          {isLangPage ? "询价" : "Get a Quote"}
-        </a>
+    <div class="header-actions">
+      <div class="lang-switch">
+        <details class="nav-drop">
+          <summary aria-label="Language">
+            <span aria-hidden="true">{currentFlag}</span>
+            <span class="chev" aria-hidden="true">▾</span>
+          </summary>
+          <div class="nav-drop-menu">
+            {languages.map((l) => (
+              <a
+                href={langForLink(l.code)}
+                aria-current={isLangPage ? (l.code === currentLang ? "page" : undefined) : (l.code === "en" ? "page" : undefined)}
+              >
+                <span aria-hidden="true">{l.flag}</span> {l.name}
+              </a>
+            ))}
+          </div>
+        </details>
       </div>
-    </details>
 
-    <div class="lang-switch">
-      <details class="nav-drop">
-        <summary>{languages.find((l) => l.code === (isLangPage ? currentLang : "en"))?.flag ?? "🌐"}</summary>
-        <div class="nav-drop-menu">
-          {languages.map((l) => (
-            <a href={langForLink(l.code)}>{l.flag} {l.name}</a>
+      <a class="header-cta" href={`${prefix}/contact-us/`}>{ctaLabel}</a>
+
+      <details class="mobile-menu">
+        <summary class="menu-toggle" aria-label="Menu">
+          <span class="hamburger" aria-hidden="true"><i></i><i></i><i></i></span>
+        </summary>
+        <nav class="mobile-nav" aria-label="Primary">
+          {NAV.map((item) => (
+            <a href={navHref(item.key)} class={`nav-item${isActive(item.key) ? " active" : ""}`}>
+              {navLabel(item.key, item.label)}
+            </a>
           ))}
-        </div>
+          <div class="mobile-nav-sep"></div>
+          <ul class="mobile-lang" aria-label="Languages">
+            {languages.map((l) => (
+              <li>
+                <a href={langForLink(l.code)}><span aria-hidden="true">{l.flag}</span> {l.name}</a>
+              </li>
+            ))}
+          </ul>
+          <a class="header-cta" href={`${prefix}/contact-us/`}>{ctaLabel}</a>
+        </nav>
       </details>
-      <a class="header-cta" href={`${prefix}/contact-us/`}>{isLangPage ? "询价" : "Get a Quote"}</a>
     </div>
   </div>
 </header>
-
-<style>
-  .lang-switch { gap: 0.8rem; }
-  .nav-drop { position: relative; }
-  .nav-drop summary {
-    list-style: none; cursor: pointer;
-    font-size: 1.15rem; display: flex; align-items: center;
-  }
-  .nav-drop summary::-webkit-details-marker { display: none; }
-  .nav-drop-menu {
-    position: absolute; right: 0; top: calc(100% + 0.6rem);
-    background: #fff; border: 1px solid var(--border);
-    border-radius: var(--radius-sm); box-shadow: var(--shadow-lg);
-    padding: 0.4rem; min-width: 160px; z-index: 200;
-    display: grid; grid-template-columns: 1fr 1fr; gap: 0.1rem;
-  }
-  .nav-drop-menu a {
-    display: block; padding: 0.4rem 0.6rem;
-    color: var(--ink-soft); font-size: 0.85rem; border-radius: 6px;
-  }
-  .nav-drop-menu a:hover { background: var(--bg-alt); color: var(--primary); text-decoration: none; }
-  .header-cta { margin-left: 0.2rem; }
-
-  .mobile-nav { display: none; }
-  .mobile-nav summary {
-    list-style: none; cursor: pointer; display: flex; align-items: center; gap: 0.55rem;
-    color: var(--ink); font-weight: 700; font-size: 0.88rem; padding: 0.5rem 0.7rem;
-    border: 1px solid var(--border); border-radius: 999px; background: #fffdf8;
-  }
-  .mobile-nav summary::-webkit-details-marker { display: none; }
-  .mobile-nav-icon {
-    width: 16px; height: 10px; display: inline-block; position: relative;
-    border-top: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
-  }
-  .mobile-nav-panel {
-    position: absolute; left: 1rem; right: 1rem; top: calc(100% + 0.6rem);
-    background: #fffdf8; border: 1px solid var(--border); border-radius: 12px;
-    box-shadow: var(--shadow-lg); padding: 0.6rem; z-index: 210;
-    display: grid; gap: 0.15rem;
-  }
-  .mobile-nav-panel a {
-    display: block; padding: 0.8rem 0.9rem; border-radius: 8px;
-    color: var(--ink-soft); font-weight: 600;
-  }
-  .mobile-nav-panel a:hover { background: var(--bg-alt); color: var(--primary); text-decoration: none; }
-  .mobile-nav-panel .mobile-nav-quote {
-    margin-top: 0.35rem; background: var(--primary); color: #fff; text-align: center;
-  }
-  .mobile-nav-panel .mobile-nav-quote:hover { background: var(--primary-dark); color: #fff; }
-  @media (max-width: 900px) {
-    .site-nav { display: none; }
-    .mobile-nav { display: block; position: relative; margin-left: auto; }
-    .header-cta { display: none; }
-  }
-</style>

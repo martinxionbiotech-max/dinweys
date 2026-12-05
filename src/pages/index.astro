@@ -12,36 +12,49 @@ const hreflang = "<link rel=\"alternate\" hreflang=\"en\" href=\"https://dinweys
 ---
 <BaseLayout title={page.title} hreflang={hreflang} description={page.description} canonical={page.canonical} ogType="website">
   <!-- Hero -->
-  <section class="hero">
+  <section class="hero hero-home">
     <div class="container">
-      <h1>Global Manufacturer of Premium Potato-Based Ingredients</h1>
-      <p class="lead">Specializing in potato flakes, starches, flours, and frozen fries — sourced direct from our factory in North China's 41°N potato zone, shipped worldwide.</p>
-      <div class="hero-actions">
-        <a class="btn white" href="/products/">Explore Products</a>
-        <a class="btn ghost-hero" href="/contact-us/">Get a Quote</a>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1>Global Manufacturer of Premium Potato-Based Ingredients</h1>
+          <p class="lead">Specializing in potato flakes, starches, flours, and frozen fries — sourced direct from our factory in North China's 41°N potato zone, shipped worldwide.</p>
+          <div class="hero-actions">
+            <a class="btn" href="/products/">Explore Products</a>
+            <a class="btn outline" href="/contact-us/">Get a Quote</a>
+          </div>
+        </div>
+        <figure class="hero-media">
+          <img src="/images/Dinweys-Potato-flakes-1024x1024.jpg" alt="Potato Flakes" width="1024" height="1024" fetchpriority="high" decoding="async" />
+        </figure>
       </div>
       <div class="hero-stats">
-        <div><b>18+</b><span>Product lines</span></div>
-        <div><b>40+</b><span>Export countries</span></div>
-        <div><b>ISO·HACCP·BRC</b><span>Certifications</span></div>
+        <div class="hero-stat"><b>18+</b><span>Product lines</span></div>
+        <div class="hero-stat"><b>40+</b><span>Export countries</span></div>
+        <div class="hero-stat"><b>ISO·HACCP·BRC</b><span>Certifications</span></div>
       </div>
     </div>
   </section>
 
   <!-- Factory banner -->
-  <div class="container">
-    <section class="section">
-      <img src="/images/Food-Factory1-1024x456.jpg" fetchpriority="high" decoding="async" width="1024" height="456" alt="food materials processing line" style="object-position:55% 85%;object-fit:cover;border-radius:var(--radius)" />
-    </section>
+  <section class="section">
+    <div class="container">
+      <figure class="wide-media">
+        <img class="factory-shot" src="/images/Food-Factory1-1024x456.jpg" decoding="async" width="1024" height="456" alt="food materials processing line" />
+      </figure>
+    </div>
+  </section>
 
-    <!-- Tagline -->
-    <section class="section" style="padding-top:0;text-align:center">
+  <!-- Tagline -->
+  <section class="section statement">
+    <div class="container">
       <span class="kicker">Who we are</span>
-      <h2 class="sec-title" style="max-width:760px;margin:0 auto">High-quality Potato Flakes, French Fries, Starch Manufacturer and Supplier</h2>
-    </section>
+      <h2 class="sec-title statement-title">High-quality Potato Flakes, French Fries, Starch Manufacturer and Supplier</h2>
+    </div>
+  </section>
 
-    <!-- Our Advantages -->
-    <section class="section" style="padding-top:0">
+  <!-- Our Advantages -->
+  <section class="section section-alt">
+    <div class="container">
       <span class="kicker">Why choose us</span>
       <h2 class="sec-title">Our Advantages</h2>
       <div class="table-wrap">
@@ -56,10 +69,12 @@ const hreflang = "<link rel=\"alternate\" hreflang=\"en\" href=\"https://dinweys
           </tbody>
         </table>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Core Products -->
-    <section class="section">
+  <!-- Core Products -->
+  <section class="section">
+    <div class="container">
       <span class="kicker">Product range</span>
       <h2 class="sec-title">Our Core Potato Products Portfolio</h2>
       <div class="card-grid">
@@ -70,7 +85,7 @@ const hreflang = "<link rel=\"alternate\" hreflang=\"en\" href=\"https://dinweys
             <h3>Potato Flakes</h3>
             <p>From standard to high-grade varieties, designed to meet diverse industry needs.</p>
             <p class="small muted">Backed by <strong>FSSC certification</strong> and a strong global export track record with <strong>OEM solutions</strong>.</p>
-            <a class="link" href="/dinweys-bulk-potato-flakes/">View product →</a>
+            <a class="link" href="/dinweys-bulk-potato-flakes/">View product <span class="arr">→</span></a>
           </div>
         </div>
         <div class="card">
@@ -80,7 +95,7 @@ const hreflang = "<link rel=\"alternate\" hreflang=\"en\" href=\"https://dinweys
             <h3>Frozen French Fries</h3>
             <p>ISO-certified facility producing fries in <strong>various cuts and sizes</strong>.</p>
             <p class="small muted">Flexible <strong>bespoke OEM services</strong> to align with your brand.</p>
-            <a class="link" href="/1-4-french-fries-mccain-in-bulk-manufacturer-direct/">View product →</a>
+            <a class="link" href="/1-4-french-fries-mccain-in-bulk-manufacturer-direct/">View product <span class="arr">→</span></a>
           </div>
         </div>
         <div class="card">
@@ -90,24 +105,30 @@ const hreflang = "<link rel=\"alternate\" hreflang=\"en\" href=\"https://dinweys
             <h3>Potato Starch</h3>
             <p><strong>Grade A product</strong> produced in strict accordance with Chinese National Standards.</p>
             <p class="small muted">Ideal for applications across multiple sectors, ensuring consistency and performance.</p>
-            <a class="link" href="/dinweys-potato-flour-mashed-potato-flakes/">View product →</a>
+            <a class="link" href="/dinweys-potato-flour-mashed-potato-flakes/">View product <span class="arr">→</span></a>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Potato field banner -->
-    <img src="/images/Dinweys-potato-field1-1024x168.jpg" decoding="async" width="1024" height="168" alt="Food materials | raw potatoes" style="width:100%;margin:2rem 0;border-radius:var(--radius)" />
-  </div>
+  <!-- Potato field banner -->
+  <section class="section-slim">
+    <div class="container">
+      <figure class="wide-media field-strip">
+        <img src="/images/Dinweys-potato-field1-1024x168.jpg" decoding="async" width="1024" height="168" alt="Food materials | raw potatoes" />
+      </figure>
+    </div>
+  </section>
 
   <!-- Contact CTA -->
-  <section class="cta-band" style="border-radius:0;margin:3rem 0 0">
+  <section class="cta-band">
     <div class="container">
-      <h2 style="text-align:center">Please Feel Free to Contact Us</h2>
+      <h2>Please Feel Free to Contact Us</h2>
       <p><strong>Address:</strong>&nbsp;#3, building North Silicon Valley, Qiaodong District, Zhangjiakou City, China.</p>
       <p><strong>Phone | WhatsApp | WeChat:</strong>&nbsp;+86 13323237275</p>
-      <p><strong>Email:</strong>&nbsp;<a href="mailto:martin@dinweys.com" style="color:#fff">martin@dinweys.com</a></p>
-      <p style="color:rgba(255,255,255,0.8)"><strong>Chinese Site</strong>: <a href="https://www.dinweys.cn/" rel="nofollow noopener" target="_blank" style="color:#fff">dinweys.cn</a></p>
+      <p><strong>Email:</strong>&nbsp;<a href="mailto:martin@dinweys.com">martin@dinweys.com</a></p>
+      <p><strong>Chinese Site</strong>: <a href="https://www.dinweys.cn/" rel="nofollow noopener" target="_blank">dinweys.cn</a></p>
     </div>
   </section>
 </BaseLayout>

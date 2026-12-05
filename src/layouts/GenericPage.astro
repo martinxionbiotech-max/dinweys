@@ -11,13 +11,20 @@ interface Props {
 }
 
 const { title, description, canonical, ogImage, bodyHtml, hreflang } = Astro.props;
+const normalizedBody = bodyHtml.replace(
+  /<h1(\s[^>]*)?>([\s\S]*?)<\/h1>/gi,
+  "<h2$1>$2</h2>",
+);
 ---
 
 <BaseLayout title={title} hreflang={hreflang} description={description} canonical={canonical} ogType="website" ogImage={ogImage}>
-  <div class="container article-shell">
-    <div class="article-header">
+  <header class="page-head">
+    <div class="container article-shell">
       <h1 class="article-title">{title}</h1>
     </div>
-    <div class="article-body" set:html={bodyHtml} />
+  </header>
+
+  <div class="container article-shell">
+    <div class="article-body" set:html={normalizedBody} />
   </div>
 </BaseLayout>
