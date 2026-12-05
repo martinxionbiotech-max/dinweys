@@ -94,8 +94,12 @@ for (const file of files) {
       if (routes.has(english)) return `${pre}${english}${post}`;
     }
     if (target.includes("/product/")) {
-      const product = target.replace("/product/", "/");
-      if (routes.has(product)) return `${pre}${product}${post}`;
+      const productSlug = target.split("/product/")[1].replace(/\/+$/, "");
+      const languagePrefix = LANGS.has(targetParts[0]) ? `/${targetParts[0]}` : "";
+      const localized = `${languagePrefix}/${productSlug}/`;
+      const english = `/${productSlug}/`;
+      if (routes.has(localized)) return `${pre}${localized}${post}`;
+      if (routes.has(english)) return `${pre}${english}${post}`;
     }
     if (target.includes("/product-category/")) {
       const products = `${prefix}/products/`;
