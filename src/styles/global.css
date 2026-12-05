@@ -25,7 +25,7 @@
   /* Accent — deep forest / olive */
   --primary: #35533c;
   --primary-dark: #243a2a;
-  --primary-light: #64784c;
+  --primary-light: #5d7045;
   --forest-ink: #1b251d;    /* footer / dark bands */
 
   /* Highlight — restrained amber */
@@ -133,6 +133,8 @@ strong { color: var(--ink); }
   outline-offset: 2px;
   border-radius: 2px;
 }
+
+main.site-main { display: block; }
 
 .skip-link {
   position: absolute;
@@ -473,8 +475,8 @@ h2.sec-title {
 .btn.white:hover { background: var(--bg-alt); border-color: var(--bg-alt); color: var(--primary-dark); }
 .btn.ghost-hero { background: transparent; color: #fff; border: 1.5px solid rgba(255, 255, 255, 0.55); }
 .btn.ghost-hero:hover { background: rgba(255, 255, 255, 0.12); color: #fff; border-color: rgba(255, 255, 255, 0.8); }
-.btn.amber { background: var(--amber); border-color: var(--amber); color: #fffdf7; }
-.btn.amber:hover { background: var(--amber-strong); border-color: var(--amber-strong); }
+.btn.amber { background: var(--amber-strong); border-color: var(--amber-strong); color: #fffdf7; }
+.btn.amber:hover { background: #6f4c1a; border-color: #6f4c1a; }
 
 /* ---------- Hero ---------- */
 .hero {
@@ -523,6 +525,7 @@ h2.sec-title {
   gap: clamp(2.5rem, 5vw, 4.5rem);
   align-items: center;
 }
+.hero-copy { min-width: 0; }
 .hero-media {
   margin: 0;
   position: relative;
@@ -1211,7 +1214,8 @@ blockquote a { color: var(--amber-strong); text-decoration: underline; text-unde
 }
 
 @media (max-width: 640px) {
-  .header-cta { display: none; }
+  .header-actions > .header-cta { display: none; }
+  .mobile-nav .header-cta { display: inline-flex; }
   .footer-inner { grid-template-columns: 1fr; }
   .hero-stats { gap: 1.6rem; }
   .hero-stats b { font-size: 1.55rem; }
